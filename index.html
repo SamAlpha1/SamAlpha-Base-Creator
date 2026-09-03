@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#05070d">
+  <title>Sam Alpha — Base Creator Profile</title>
+  <style>
+    :root{--bg:#05070d;--panel:#0c1220;--panel2:#090d16;--blue:#175cff;--blue2:#7da2ff;--text:#f7f9ff;--muted:#8a93a5;--line:rgba(255,255,255,.09);--green:#31d97c}
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text)}
+    body{font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh;display:grid;place-items:center;padding:36px 16px;background:radial-gradient(700px 420px at 50% -120px,rgba(23,92,255,.30),transparent 68%),radial-gradient(520px 380px at 110% 100%,rgba(23,92,255,.11),transparent 72%),linear-gradient(180deg,#070a11 0%,#04060a 100%)}
+    .shell{width:min(100%,520px)}
+    .brand{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:22px}
+    .base-mark{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(145deg,#1763ff,#0647d8);box-shadow:0 18px 55px rgba(23,92,255,.30);position:relative;overflow:hidden}
+    .base-mark::before{content:"";width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:16px 0 0 -8px #1763ff}
+    .headline{text-align:center;margin-bottom:24px}
+    .headline h1{margin:0;font-size:clamp(28px,7vw,38px);line-height:1.04;letter-spacing:-1.5px;font-weight:900}
+    .headline p{margin:10px 0 0;color:var(--muted);font-size:14px}
+    .card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:30px;padding:30px 24px 24px;background:linear-gradient(145deg,rgba(18,27,47,.97),rgba(8,12,20,.99));box-shadow:0 30px 100px rgba(0,0,0,.55)}
+    .card::after{content:"";position:absolute;width:320px;height:180px;left:50%;top:-110px;transform:translateX(-50%);background:rgba(23,92,255,.35);filter:blur(75px);pointer-events:none}
+    .profile{position:relative;z-index:1;text-align:center}
+    .avatar{width:108px;height:108px;border-radius:50%;margin:0 auto;display:grid;place-items:center;font-weight:950;font-size:31px;letter-spacing:-2px;color:white;background:linear-gradient(#0f1523,#0f1523) padding-box,linear-gradient(145deg,#8ab0ff,#1256ff) border-box;border:4px solid transparent;box-shadow:0 0 0 6px rgba(23,92,255,.08),0 18px 45px rgba(0,0,0,.3)}
+    .name{margin-top:16px;font-size:25px;font-weight:900;letter-spacing:-.7px}
+    .handle{margin-top:5px;color:#9aa3b4;font-size:14px}
+    .handle a{color:inherit;text-decoration:none}.handle a:hover{color:#cbd8ff}
+    .status{margin-top:24px;padding:14px 16px;border-radius:15px;display:flex;justify-content:center;align-items:center;gap:8px;color:#52ef96;font-weight:800;background:linear-gradient(135deg,rgba(49,217,124,.13),rgba(49,217,124,.04));border:1px solid rgba(49,217,124,.29)}
+    .dot{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#06110a;font-size:12px;font-weight:1000}
+    .score-label{margin-top:30px;color:#7f899a;font-size:10px;font-weight:900;letter-spacing:3px;text-transform:uppercase}
+    .score{margin-top:10px;font-size:clamp(58px,17vw,82px);line-height:.95;font-weight:950;letter-spacing:-5px;background:linear-gradient(100deg,#fff 8%,#dfe8ff 55%,#7ca4ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 12px 24px rgba(81,125,255,.13))}
+    .unit{margin-top:12px;color:#77a0ff;font-weight:900;font-size:18px;letter-spacing:.7px}
+    .meta{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .meta div{padding:12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025)}
+    .meta span{display:block;color:#70798a;font-size:10px;text-transform:uppercase;letter-spacing:1.5px}.meta strong{display:block;margin-top:5px;font-size:13px}
+    .divider{height:1px;margin:24px 0 16px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+    .note{text-align:center;color:#697384;font-size:10px;line-height:1.6}
+    .footer{margin-top:18px;text-align:center;color:#737c8d;font-size:12px}.footer a{color:white;text-decoration:none;font-weight:800}
+    @media(max-width:390px){body{padding:24px 12px}.card{border-radius:24px;padding:26px 16px 20px}.meta{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="brand"><div class="base-mark" aria-label="Base-inspired mark"></div></div>
+    <header class="headline"><h1>Creator Profile</h1><p>Community snapshot for Sam Alpha</p></header>
+    <section class="card">
+      <div class="profile">
+        <div class="avatar">SA</div>
+        <div class="name">Sam Alpha</div>
+        <div class="handle"><a href="https://x.com/samalpha_" target="_blank" rel="noopener noreferrer">@samalpha_</a></div>
+        <div class="status"><span class="dot">✓</span>Creator profile active</div>
+        <div class="score-label">Creator Score</div>
+        <div class="score">500</div>
+        <div class="unit">POINTS</div>
+        <div class="meta"><div><span>Network</span><strong>Base</strong></div><div><span>Profile</span><strong>@samalpha_</strong></div></div>
+        <div class="divider"></div>
+        <div class="note">Community-made profile. This page is not an official Base allocation, eligibility, token, or reward claim.</div>
+      </div>
+    </section>
+    <div class="footer">Built for <a href="https://x.com/samalpha_" target="_blank" rel="noopener noreferrer">@samalpha_</a></div>
+  </main>
+</body>
+</html>
