@@ -76,7 +76,7 @@ body{
   <header class="header">
     <div class="logo-mark">B</div>
     <h1>BASE Creator Allocation</h1>
-    <p>Check your creator eligibility & estimated BASE allocation</p>
+    <p>Explore an illustrative preview — no official eligibility check</p>
   </header>
 
   <section class="search-section">
@@ -84,7 +84,7 @@ body{
       <input id="usernameInput" type="text" autocomplete="off" spellcheck="false" placeholder="Enter X username — e.g. samalpha_">
     </div>
     <button id="searchButton" class="search-btn">Check Allocation</button>
-    <div id="error" class="error"></div>
+    <div id="error" class="error" role="alert" aria-live="polite"></div>
   </section>
 
   <section id="resultCard" class="result-card">
@@ -93,15 +93,15 @@ body{
       <div id="username" class="username">@username</div>
       <div class="creator-name">BASE Creator</div>
 
-      <div class="eligible"><span class="check">✓</span><span>Eligible for BASE Creator Allocation</span></div>
+      <div class="eligible"><span class="check">i</span><span>Demo preview — eligibility not verified</span></div>
 
-      <div class="allocation-label">Estimated Allocation</div>
+      <div class="allocation-label">Illustrative Demo Value</div>
       <div id="allocation" class="allocation">0</div>
       <div class="base-token">BASE</div>
-      <div class="bonus">Includes +500 creator bonus</div>
+      <div class="bonus">Deterministic placeholder; no official or on-chain data used</div>
 
       <div class="divider"></div>
-      <p class="disclaimer">Community estimate only. Not an official Base allocation, eligibility result, token claim, or reward promise.</p>
+      <p class="disclaimer">Illustrative demo only. Values are generated locally from the username and are not based on X activity, Base records, eligibility, token distribution, or reward criteria.</p>
     </div>
   </section>
 
