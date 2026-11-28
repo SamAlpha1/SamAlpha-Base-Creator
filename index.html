@@ -42,6 +42,7 @@ body{
 .header h1{margin:0;font-size:30px;line-height:1.12;font-weight:900;letter-spacing:-1.2px}
 .header p{margin:9px 0 0;color:var(--muted);font-size:14px}
 .search-section{margin-bottom:22px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .search-box{padding:7px;border-radius:17px;background:rgba(22,16,30,.96);border:1px solid var(--line);box-shadow:0 16px 45px rgba(0,0,0,.28)}
 .search-box:focus-within{border-color:rgba(141,107,255,.72);box-shadow:0 0 0 3px rgba(141,107,255,.10),0 16px 45px rgba(0,0,0,.28)}
 .search-box input{width:100%;height:50px;padding:0 15px;border:0;outline:0;background:transparent;color:white;font-size:15px;font-weight:600}
@@ -68,6 +69,7 @@ body{
 .site-footer{margin-top:22px;text-align:center;color:#756c7d;font-size:13px;font-weight:600}
 .site-footer a{color:#fff;text-decoration:none;font-weight:850}.site-footer a:hover{color:#c7b7ff}
 @keyframes resultIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media(max-width:500px){body{padding:29px 13px 24px}.logo-mark{width:72px;height:72px;border-radius:21px;font-size:33px}.header h1{font-size:25px}.header p{font-size:13px}.result-card{padding:30px 17px 23px;border-radius:24px}.profile-ring{width:102px;height:102px}.username{font-size:20px}.eligible{font-size:14px}.allocation{font-size:50px}.base-token{font-size:18px}}
 </style>
 </head>
@@ -81,15 +83,16 @@ body{
 
   <section class="search-section">
     <div class="search-box">
+      <label class="sr-only" for="usernameInput">X username</label>
       <input id="usernameInput" type="text" autocomplete="off" spellcheck="false" placeholder="Enter X username — e.g. samalpha_">
     </div>
-    <button id="searchButton" class="search-btn">Check Allocation</button>
+    <button id="searchButton" class="search-btn" aria-label="Check illustrative allocation">Check Allocation</button>
     <div id="error" class="error" role="alert" aria-live="polite"></div>
   </section>
 
-  <section id="resultCard" class="result-card">
+  <section id="resultCard" class="result-card" aria-label="Illustrative creator result" aria-live="polite">
     <div class="result-content">
-      <div class="profile-ring"><img id="profileImage" class="profile-img" alt="Creator profile"></div>
+      <div class="profile-ring"><img id="profileImage" class="profile-img" alt="Profile image for the entered X username"></div>
       <div id="username" class="username">@username</div>
       <div class="creator-name">BASE Creator</div>
 
@@ -158,7 +161,8 @@ function searchCreator(){
   document.getElementById("allocation").textContent=allocation.toLocaleString();
   error.style.display="none";
   resultCard.style.display="block";
-  resultCard.scrollIntoView({behavior:"smooth",block:"nearest"});
+  const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  resultCard.scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"nearest"});
 }
 
 document.getElementById("searchButton").addEventListener("click",searchCreator);
